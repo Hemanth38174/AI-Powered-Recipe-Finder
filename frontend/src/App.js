@@ -14,7 +14,7 @@ function App() {
     setLoading(true);
     try {
       const response = await fetch(
-        `https://api.spoonacular.com/recipes/findByIngredients?ingredients=${ingredients}&number=8&apiKey=${API_KEY}`
+        `https://api.spoonacular.com/recipes/findByIngredients?ingredients=${ingredients}&number=20&apiKey=${API_KEY}`
       );
       const data = await response.json();
       setRecipes(data);
@@ -48,19 +48,21 @@ function App() {
         color: "white",
       }}
     >
-      <h1>Recipe Finder</h1>
+      <h1>🍽️ Recipe Finder</h1>
 
       {/* Search Section */}
-      <input
-        type="text"
-        value={ingredients}
-        onChange={(e) => setIngredients(e.target.value)}
-        placeholder="Enter ingredients (comma separated)"
-      />
-      <button onClick={fetchRecipes}>Search</button>
+      <div className="search-container">
+        <input
+          type="text"
+          value={ingredients}
+          onChange={(e) => setIngredients(e.target.value)}
+          placeholder="Enter ingredients (comma separated)"
+        />
+        <button onClick={fetchRecipes}>🔍 Search Recipes</button>
+      </div>
 
       {/* Loading */}
-      {loading && <p>Loading recipes...</p>}
+      {loading && <p className="loading">🔄 Loading delicious recipes...</p>}
 
       {/* Recipes List */}
       <div className="recipes-grid">
@@ -76,7 +78,11 @@ function App() {
             </div>
           ))
         ) : (
-          !loading && <p>No recipes found. Try different ingredients.</p>
+          !loading && (
+            ingredients.trim() ? 
+              <p>No recipes found. Try different ingredients.</p> : 
+              <p>Enter some ingredients to find delicious recipes!</p>
+          )
         )}
       </div>
 
